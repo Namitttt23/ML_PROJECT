@@ -1,0 +1,101 @@
+{
+  "source_file": "GSI_Landslide_Inventory.csv",
+  "original_rows": 30842,
+  "original_columns": 54,
+  "cleaned_rows": 30842,
+  "cleaned_columns": 63,
+  "original_missing_original_columns": 419431,
+  "cleaned_missing_original_columns": 455021,
+  "remaining_missing_all_columns": 484464,
+  "decisions": {
+    "exact_duplicate_rows_removed": 0,
+    "invalid_measurements_and_coordinates": {
+      "LENGTH": {
+        "zero": 892,
+        "negative": 0
+      },
+      "WIDTH": {
+        "zero": 790,
+        "negative": 0
+      },
+      "DEPTH": {
+        "zero": 6941,
+        "negative": 0
+      },
+      "HEIGHT": {
+        "zero": 3414,
+        "negative": 1
+      },
+      "LS_AREA": {
+        "zero": 11129,
+        "negative": 0
+      },
+      "LS_VOLUME": {
+        "zero": 12423,
+        "negative": 0
+      },
+      "LATITUDE": 0,
+      "LONGITUDE": 0
+    }
+  },
+  "iqr_outliers": {
+    "LENGTH": {
+      "n": 29950,
+      "lower_fence": -45.0,
+      "upper_fence": 107.0,
+      "flagged": 2340
+    },
+    "WIDTH": {
+      "n": 30052,
+      "lower_fence": -45.0,
+      "upper_fence": 107.0,
+      "flagged": 1870
+    },
+    "DEPTH": {
+      "n": 23901,
+      "lower_fence": -0.5,
+      "upper_fence": 3.5,
+      "flagged": 3205
+    },
+    "HEIGHT": {
+      "n": 27427,
+      "lower_fence": -32.5,
+      "upper_fence": 75.5,
+      "flagged": 2295
+    },
+    "LS_AREA": {
+      "n": 19713,
+      "lower_fence": -2580.0,
+      "upper_fence": 4748.0,
+      "flagged": 2619
+    },
+    "LS_VOLUME": {
+      "n": 18419,
+      "lower_fence": -8775.0,
+      "upper_fence": 15265.0,
+      "flagged": 2946
+    }
+  },
+  "strong_pearson_pairs": [
+    {
+      "features": [
+        "LENGTH",
+        "WIDTH"
+      ],
+      "pearson": 0.965853254661132,
+      "pair_count": 29867
+    }
+  ],
+  "added_columns": [
+    "LENGTH_missing",
+    "WIDTH_missing",
+    "DEPTH_missing",
+    "HEIGHT_missing",
+    "LS_AREA_missing",
+    "LS_VOLUME_missing",
+    "log1p_ls_area",
+    "log1p_ls_volume",
+    "trigger_group"
+  ],
+  "exact_duplicates_after": 0
+}

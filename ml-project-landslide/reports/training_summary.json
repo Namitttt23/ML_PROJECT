@@ -1,0 +1,239 @@
+{
+  "task": "Retrospective COOLR event vs terrain-matched pseudo-absence discrimination",
+  "seed": 20261102,
+  "dataset": "data/processed/coolr_comparison_training.csv",
+  "sha256": "730439ac8d14619b971c7906eedab8d1ba187d983a281b83612184a65c7f81b0",
+  "dataset_rows": 776,
+  "dataset_class_counts": {
+    "1": 456,
+    "0": 320
+  },
+  "features": [
+    "elevation_m",
+    "slope_deg",
+    "aspect_sin",
+    "aspect_cos",
+    "clay_pct_0_30cm",
+    "sand_pct_0_30cm",
+    "silt_pct_0_30cm",
+    "bulk_density_g_cm3_0_30cm",
+    "coarse_fragments_pct_0_30cm",
+    "rain_3h_mm",
+    "rain_6h_mm",
+    "rain_12h_mm",
+    "rain_24h_mm",
+    "rain_48h_mm",
+    "rain_72h_mm",
+    "rain_7d_mm",
+    "sm_surface_latest",
+    "sm_rootzone_latest",
+    "sm_surface_24h_mean",
+    "sm_surface_72h_mean",
+    "sm_rootzone_72h_mean"
+  ],
+  "target": "landslide: 1 recorded positive, 0 unverified pseudo-absence",
+  "train_rows": 592,
+  "test_rows": 184,
+  "train_class_counts": {
+    "1": 342,
+    "0": 250
+  },
+  "test_class_counts": {
+    "1": 114,
+    "0": 70
+  },
+  "train_blocks": 61,
+  "test_blocks": 16,
+  "cv_folds": 5,
+  "split_note": "1-degree parent-event anchor groups, no distance buffer; matched event group held together. Prior experiments used this dataset, so this test is not an independent external validation.",
+  "winner": "Random Forest",
+  "selection_metric": "5-fold grouped cross-validation macro F1",
+  "metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.5652173913043478,
+      "precision_macro": 0.5458089668615984,
+      "recall_macro": 0.5471177944862156,
+      "f1_macro": 0.5458472170800938,
+      "positive_precision": 0.6574074074074074,
+      "positive_recall": 0.6228070175438597,
+      "positive_f1": 0.6396396396396397,
+      "roc_auc": 0.6085213032581454,
+      "confusion_matrix": [
+        [
+          33,
+          37
+        ],
+        [
+          43,
+          71
+        ]
+      ],
+      "class_report": {
+        "0": {
+          "precision": 0.4342105263157895,
+          "recall": 0.4714285714285714,
+          "f1-score": 0.4520547945205479,
+          "support": 70.0
+        },
+        "1": {
+          "precision": 0.6574074074074074,
+          "recall": 0.6228070175438597,
+          "f1-score": 0.6396396396396397,
+          "support": 114.0
+        },
+        "accuracy": 0.5652173913043478,
+        "macro avg": {
+          "precision": 0.5458089668615984,
+          "recall": 0.5471177944862156,
+          "f1-score": 0.5458472170800938,
+          "support": 184.0
+        },
+        "weighted avg": {
+          "precision": 0.5724955504703788,
+          "recall": 0.5652173913043478,
+          "f1-score": 0.5682758398660721,
+          "support": 184.0
+        }
+      },
+      "cv_mean_macro_f1": 0.5861348684976331,
+      "cv_std_macro_f1": 0.044545931705610636,
+      "cv_train_mean_macro_f1": 0.6524035975157771
+    },
+    "Random Forest": {
+      "accuracy": 0.6902173913043478,
+      "precision_macro": 0.7074793239841783,
+      "recall_macro": 0.7169172932330827,
+      "f1_macro": 0.6891062694530903,
+      "positive_precision": 0.8518518518518519,
+      "positive_recall": 0.6052631578947368,
+      "positive_f1": 0.7076923076923077,
+      "roc_auc": 0.7654135338345865,
+      "confusion_matrix": [
+        [
+          58,
+          12
+        ],
+        [
+          45,
+          69
+        ]
+      ],
+      "class_report": {
+        "0": {
+          "precision": 0.5631067961165048,
+          "recall": 0.8285714285714286,
+          "f1-score": 0.6705202312138728,
+          "support": 70.0
+        },
+        "1": {
+          "precision": 0.8518518518518519,
+          "recall": 0.6052631578947368,
+          "f1-score": 0.7076923076923077,
+          "support": 114.0
+        },
+        "accuracy": 0.6902173913043478,
+        "macro avg": {
+          "precision": 0.7074793239841783,
+          "recall": 0.7169172932330827,
+          "f1-score": 0.6891062694530903,
+          "support": 184.0
+        },
+        "weighted avg": {
+          "precision": 0.7420031893438394,
+          "recall": 0.6902173913043478,
+          "f1-score": 0.6935507568581205,
+          "support": 184.0
+        }
+      },
+      "cv_mean_macro_f1": 0.6789805117508348,
+      "cv_std_macro_f1": 0.06421350698476486,
+      "cv_train_mean_macro_f1": 0.918042253098089
+    },
+    "XGBoost": {
+      "accuracy": 0.717391304347826,
+      "precision_macro": 0.7014508928571428,
+      "recall_macro": 0.680952380952381,
+      "f1_macro": 0.686212777121868,
+      "positive_precision": 0.7421875,
+      "positive_recall": 0.8333333333333334,
+      "positive_f1": 0.7851239669421488,
+      "roc_auc": 0.7778195488721804,
+      "confusion_matrix": [
+        [
+          37,
+          33
+        ],
+        [
+          19,
+          95
+        ]
+      ],
+      "class_report": {
+        "0": {
+          "precision": 0.6607142857142857,
+          "recall": 0.5285714285714286,
+          "f1-score": 0.5873015873015873,
+          "support": 70.0
+        },
+        "1": {
+          "precision": 0.7421875,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.7851239669421488,
+          "support": 114.0
+        },
+        "accuracy": 0.717391304347826,
+        "macro avg": {
+          "precision": 0.7014508928571428,
+          "recall": 0.680952380952381,
+          "f1-score": 0.686212777121868,
+          "support": 184.0
+        },
+        "weighted avg": {
+          "precision": 0.7111922554347826,
+          "recall": 0.717391304347826,
+          "f1-score": 0.7098654529484569,
+          "support": 184.0
+        }
+      },
+      "cv_mean_macro_f1": 0.6737953301585646,
+      "cv_std_macro_f1": 0.05443722446710256,
+      "cv_train_mean_macro_f1": 0.8666432610559381
+    }
+  },
+  "versions": {
+    "python": "3.11.9",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.2.0",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4"
+  },
+  "limitations": [
+    "Pseudo-absences are unverified, not confirmed non-events.",
+    "Rain-trigger selection and spatially biased reporting affect results.",
+    "The case-control ratio is artificial; scores are not real-world probabilities.",
+    "Features and labels are from COOLR, not the GSI inventory.",
+    "Anchor blocks have no explicit distance buffer; nearby points can cross splits.",
+    "The source dataset was previously investigated; this is not a fresh external test."
+  ],
+  "best_hyperparameters": {
+    "Logistic Regression": {
+      "model__C": 0.6735583041312183
+    },
+    "Random Forest": {
+      "model__max_depth": 8,
+      "model__max_features": 0.7,
+      "model__min_samples_leaf": 3,
+      "model__min_samples_split": 8,
+      "model__n_estimators": 244
+    },
+    "XGBoost": {
+      "model__colsample_bytree": 0.8481756575143349,
+      "model__learning_rate": 0.03991646460869727,
+      "model__max_depth": 3,
+      "model__min_child_weight": 2,
+      "model__n_estimators": 159,
+      "model__reg_lambda": 7.028522194697204,
+      "model__subsample": 0.7821861361247491
+    }
+  }
+}

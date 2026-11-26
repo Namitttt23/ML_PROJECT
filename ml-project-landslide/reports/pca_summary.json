@@ -1,0 +1,35 @@
+{
+  "features": [
+    "LENGTH",
+    "WIDTH",
+    "DEPTH",
+    "HEIGHT",
+    "LS_AREA",
+    "LS_VOLUME"
+  ],
+  "input_dimensions": 6,
+  "eligible_complete_cases": 15342,
+  "excluded_incomplete_cases": 15500,
+  "selection": "All six measurements present and strictly positive after cleaning; no imputation; complete-case descriptive sample.",
+  "explained_variance_ratio": [
+    0.42308700162252116,
+    0.19755438887820856,
+    0.16667379379053418,
+    0.13526731675193457,
+    0.07545154980379432,
+    0.0019659491530073223
+  ],
+  "cumulative_variance_ratio": [
+    0.42308700162252116,
+    0.6206413905007298,
+    0.7873151842912639,
+    0.9225825010431985,
+    0.9980340508469928,
+    1.0000000000000002
+  ],
+  "components_for_90_percent": 4,
+  "variance_at_90_percent_components": 0.9225825010431985,
+  "components_for_95_percent": 5,
+  "variance_at_95_percent_components": 0.9980340508469928,
+  "interpretation": "Describes historical event dimensions, not advance prediction or model accuracy."
+}

@@ -1,0 +1,146 @@
+{
+  "dataset": "data/raw/landslideguard_synthetic_india.csv",
+  "source_sha256": "7a095186db89b4ad67c547f9be84bf6d1d042f2734952ba49a8d9e8428a6e4b4",
+  "dataset_rows": 40000,
+  "dataset_label_counts": {
+    "0": 28027,
+    "1": 11973
+  },
+  "features": [
+    "elevation_m",
+    "slope_deg",
+    "aspect_sin",
+    "aspect_cos",
+    "curvature",
+    "tpi",
+    "twi",
+    "ndvi",
+    "ndwi",
+    "rainfall_24h_mm",
+    "rainfall_72h_mm",
+    "rainfall_7d_mm",
+    "annual_rainfall_mm",
+    "soil_moisture",
+    "clay_pct",
+    "sand_pct",
+    "silt_pct",
+    "distance_to_road_m",
+    "distance_to_river_m",
+    "distance_to_fault_m",
+    "lulc",
+    "lithology"
+  ],
+  "training_rows": 33008,
+  "test_rows": 6992,
+  "training_label_counts": {
+    "0": 23268,
+    "1": 9740
+  },
+  "test_label_counts": {
+    "0": 4759,
+    "1": 2233
+  },
+  "train_blocks": 286,
+  "test_blocks": 72,
+  "seed": 42,
+  "cv_folds": 5,
+  "search_iterations": 3,
+  "selection": "five-fold grouped positive-class F1",
+  "winner": "Logistic Regression",
+  "metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.7521453089244852,
+      "precision": 0.6926040061633282,
+      "recall": 0.4025974025974026,
+      "f1": 0.5092041914471821,
+      "roc_auc": 0.7688901515190725,
+      "pr_auc": 0.6442139981347504,
+      "confusion_matrix": [
+        [
+          4360,
+          399
+        ],
+        [
+          1334,
+          899
+        ]
+      ],
+      "cv_f1_mean": 0.47163055699926754,
+      "cv_f1_std": 0.016896365813791628,
+      "cv_train_f1_mean": 0.4738698281231747,
+      "best_parameters": {
+        "model__C": 7.510315319800209
+      }
+    },
+    "Random Forest": {
+      "accuracy": 0.7437070938215103,
+      "precision": 0.6689655172413793,
+      "recall": 0.3909538737124944,
+      "f1": 0.49349915206331263,
+      "roc_auc": 0.7516946465870827,
+      "pr_auc": 0.6212640697966079,
+      "confusion_matrix": [
+        [
+          4327,
+          432
+        ],
+        [
+          1360,
+          873
+        ]
+      ],
+      "cv_f1_mean": 0.45065558779929926,
+      "cv_f1_std": 0.009655828210662578,
+      "cv_train_f1_mean": 0.8390814012998609,
+      "best_parameters": {
+        "model__max_depth": null,
+        "model__max_features": 0.7,
+        "model__min_samples_leaf": 6,
+        "model__n_estimators": 64
+      }
+    },
+    "XGBoost": {
+      "accuracy": 0.7405606407322655,
+      "precision": 0.647847565278758,
+      "recall": 0.41110613524406625,
+      "f1": 0.503013698630137,
+      "roc_auc": 0.7506852691113366,
+      "pr_auc": 0.6190695037667837,
+      "confusion_matrix": [
+        [
+          4260,
+          499
+        ],
+        [
+          1315,
+          918
+        ]
+      ],
+      "cv_f1_mean": 0.4694376069570209,
+      "cv_f1_std": 0.010556477608984477,
+      "cv_train_f1_mean": 0.6658793426813294,
+      "best_parameters": {
+        "model__colsample_bytree": 0.8436350297118407,
+        "model__learning_rate": 0.18214744423753768,
+        "model__max_depth": 5,
+        "model__n_estimators": 151,
+        "model__subsample": 0.8996646210492591
+      }
+    }
+  },
+  "versions": {
+    "python": "3.11.9",
+    "sklearn": "1.8.0",
+    "xgboost": "3.2.0",
+    "pandas": "3.0.2"
+  },
+  "provenance": "All labels and environmental values are synthetic; this is not field validation or operational risk.",
+  "post_training_export": {
+    "rows": 30842,
+    "label_counts": {
+      "0": 21610,
+      "1": 9232
+    },
+    "purpose": "Stratified export after training; not the model training dataset."
+  }
+}

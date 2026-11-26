@@ -1,0 +1,33 @@
+column,role,description,model_guidance
+sample_id,metadata,Synthetic unique row identifier,Do not train
+observation_date,metadata,"Synthetic observation date, 2015-2025",Metadata; derive time features only if desired
+state,metadata,Indian state/UT used to generate the sample,Prefer not to train to reduce geographic shortcut learning
+district,metadata,Approximate hilly/landslide-prone district,Do not train
+region,metadata,Broad physiographic region,Optional; preferably exclude for a cleaner model
+latitude,metadata,Synthetic latitude near district centre,Do not train in baseline model
+longitude,metadata,Synthetic longitude near district centre,Do not train in baseline model
+spatial_block_id,split,0.5-degree spatial block identifier,Use for grouped/spatial train-test splitting; never train on it
+elevation_m,feature,Elevation above mean sea level (m),Train
+slope_deg,feature,Terrain slope in degrees,Train
+aspect_deg,feature,Slope aspect 0-360 degrees,Prefer sin/cos instead
+aspect_sin,feature,Sine transform of aspect,Train
+aspect_cos,feature,Cosine transform of aspect,Train
+curvature,feature,Synthetic terrain curvature,Train
+tpi,feature,Synthetic topographic position index,Train
+twi,feature,Synthetic topographic wetness index,Train
+ndvi,feature,Synthetic normalized difference vegetation index,Train
+ndwi,feature,Synthetic normalized difference water index,Train
+rainfall_24h_mm,feature,Synthetic prior 24-hour rainfall (mm),Train
+rainfall_72h_mm,feature,Synthetic prior 72-hour rainfall (mm),Train
+rainfall_7d_mm,feature,Synthetic prior 7-day rainfall (mm),Train
+annual_rainfall_mm,feature,Synthetic annual rainfall climatology (mm),Train
+soil_moisture,feature,Synthetic volumetric soil moisture fraction,Train
+clay_pct,feature,Synthetic clay fraction (%),Train
+sand_pct,feature,Synthetic sand fraction (%),Train
+silt_pct,feature,Synthetic silt fraction (%),Train
+distance_to_road_m,feature,Synthetic distance to nearest road (m),Train
+distance_to_river_m,feature,Synthetic distance to nearest river (m),Train
+distance_to_fault_m,feature,Synthetic distance to fault/lineament (m),Train
+lulc,feature,Synthetic land-use / land-cover category,One-hot encode
+lithology,feature,Synthetic lithology category,One-hot encode
+landslide,target,"Synthetic binary event label: 1=landslide, 0=no landslide",TARGET
